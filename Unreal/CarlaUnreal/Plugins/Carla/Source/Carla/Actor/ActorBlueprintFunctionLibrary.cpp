@@ -531,6 +531,21 @@ void UActorBlueprintFunctionLibrary::MakeCameraDefinition(
 
     Definition.Variations.Append({PostProccess, post_process_profile});
 
+    // ROS 2 image transport: raw sensor_msgs/Image, JPEG
+    // sensor_msgs/CompressedImage (compressed on the Unreal side) or both
+    FActorVariation RosImageTransport;
+    RosImageTransport.Id = TEXT("ros_image_transport");
+    RosImageTransport.Type = EActorAttributeType::String;
+    RosImageTransport.RecommendedValues = {TEXT("raw"), TEXT("compressed"), TEXT("both")};
+    RosImageTransport.bRestrictToRecommended = true;
+
+    FActorVariation RosJpegQuality;
+    RosJpegQuality.Id = TEXT("ros_jpeg_quality");
+    RosJpegQuality.Type = EActorAttributeType::Int;
+    RosJpegQuality.RecommendedValues = {TEXT("90")};
+    RosJpegQuality.bRestrictToRecommended = false;
+
+    Definition.Variations.Append({RosImageTransport, RosJpegQuality});
   }
 
   AddShowOnlyVariations(Definition);
